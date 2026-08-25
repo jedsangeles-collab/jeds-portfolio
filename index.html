@@ -1,0 +1,355 @@
+<title>Jeds Santos Angeles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg: #EFF0EA;
+    --surface: #FBFBF7;
+    --tile-bg: #E4E6DA;
+    --ink: #1B1F1D;
+    --ink-soft: #4B534D;
+    --ink-faint: #7C8377;
+    --line: #D7D9CB;
+    --accent: #B0741B;
+    --accent-ink: #6E4A11;
+    --accent-2: #3E6B64;
+    --shadow: 0 1px 2px rgba(27,31,29,0.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #14171A;
+      --surface: #1C2023;
+      --tile-bg: #21251F;
+      --ink: #ECEAE2;
+      --ink-soft: #ADB2A2;
+      --ink-faint: #7C8377;
+      --line: #2F332B;
+      --accent: #E0A94A;
+      --accent-ink: #F6DBA0;
+      --accent-2: #6FA89C;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #14171A;
+    --surface: #1C2023;
+    --tile-bg: #21251F;
+    --ink: #ECEAE2;
+    --ink-soft: #ADB2A2;
+    --ink-faint: #7C8377;
+    --line: #2F332B;
+    --accent: #E0A94A;
+    --accent-ink: #F6DBA0;
+    --accent-2: #6FA89C;
+    --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .page{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+  }
+  @media (max-width: 560px){
+    .page{ padding: 2.5rem 1.1rem 3.5rem; }
+  }
+
+  h1,h2,h3{ font-family:"Fraunces", Georgia, serif; text-wrap: balance; margin:0; }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  .tabular{ font-variant-numeric: tabular-nums; }
+
+  /* ---------- hero ---------- */
+  .hero{ position: relative; padding-bottom: 2.4rem; }
+  .hero-label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display:flex; align-items:center; gap:0.6rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-label::before{
+    content:"";
+    width: 22px; height: 1px;
+    background: var(--accent);
+    display:inline-block;
+  }
+  h1.name{
+    font-size: clamp(2.3rem, 6vw, 3.4rem);
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .role{
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+    max-width: 46ch;
+  }
+  .contact-row{
+    margin-top: 1.6rem;
+    display:flex; flex-wrap:wrap; gap: 0.6rem;
+  }
+  .contact-chip{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.32rem 0.65rem;
+    background: var(--surface);
+  }
+
+  /* ---------- section rule ---------- */
+  .rule{
+    display:flex; align-items:center; gap:0.8rem;
+    margin: 3rem 0 1.6rem;
+  }
+  .rule .tick{
+    width:8px; height:8px;
+    border: 1.5px solid var(--accent);
+    flex-shrink:0;
+  }
+  .rule .track{ flex:1; height:1px; background: var(--line); }
+  .rule .label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  /* ---------- kpi strip ---------- */
+  .kpis{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+  }
+  @media (max-width:640px){ .kpis{ grid-template-columns: repeat(2,1fr); } }
+  .kpi{
+    background: var(--tile-bg);
+    border-radius: 4px;
+    padding: 1rem 0.9rem;
+  }
+  .kpi .num{
+    font-family:"Fraunces", serif;
+    font-size: 1.9rem;
+    font-weight: 550;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
+    line-height:1;
+  }
+  .kpi .cap{
+    margin-top:0.5rem;
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* ---------- summary ---------- */
+  .summary{
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  .summary strong{ color: var(--ink); font-weight:500; }
+
+  /* ---------- experience ---------- */
+  .job{ margin-bottom: 2.1rem; }
+  .job:last-child{ margin-bottom:0; }
+  .job-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap: 1rem; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.7rem;
+  }
+  .job-org{
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .job-title{
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+  .job-dates{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--accent-ink);
+    white-space: nowrap;
+  }
+  .job ul{
+    margin:0; padding-left: 1.15rem;
+    color: var(--ink-soft);
+  }
+  .job li{ margin-bottom: 0.45rem; }
+  .job li::marker{ color: var(--accent-2); }
+
+  /* ---------- skills ---------- */
+  .chips{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .chip{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+  }
+
+  /* ---------- footer band: education + cert ---------- */
+  .band{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.6rem;
+  }
+  @media (max-width:560px){ .band{ grid-template-columns: 1fr; } }
+  .band-label{
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+  .band-title{ font-weight:600; color: var(--ink); }
+  .band-sub{ color: var(--ink-soft); font-size: 0.92rem; margin-top:0.15rem; }
+
+  .footnote{
+    margin-top: 3rem;
+    font-family:"IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    text-align:center;
+  }
+
+  a{ color: var(--accent-ink); }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-label">Portfolio · Business Intelligence &amp; Operational Excellence</div>
+    <h1 class="name">Jeds Santos Angeles</h1>
+    <p class="role">Turning operational noise into decisions leadership can act on — dashboards, scorecards, and process fixes built over 16 years across BPO and BI teams.</p>
+    <div class="contact-row">
+      <span class="contact-chip">jedssangeles@gmail.com</span>
+      <span class="contact-chip">+63 976 082 3039</span>
+      <span class="contact-chip">Caloocan City, Philippines</span>
+    </div>
+  </div>
+
+  <div class="rule"><div class="tick"></div><div class="track"></div><div class="label">At a glance</div><div class="track"></div></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num tabular">16+</div><div class="cap">YEARS ACROSS BI, TRAINING &amp; QUALITY</div></div>
+    <div class="kpi"><div class="num tabular">25%</div><div class="cap">DROP IN PRODUCT DEFECTS, CONCENTRIX QA</div></div>
+    <div class="kpi"><div class="num tabular">20%</div><div class="cap">RISE IN CUSTOMER SATISFACTION</div></div>
+    <div class="kpi"><div class="num tabular">5</div><div class="cap">ORGANIZATIONS, INCLUDING IBM &amp; COGNIZANT</div></div>
+  </div>
+
+  <div class="rule"><div class="tick"></div><div class="track"></div><div class="label">Summary</div><div class="track"></div></div>
+
+  <p class="summary">A decade-plus spent on <strong>organizational improvement and performance</strong>: streamlining processes, cutting waste, and lifting productivity across departments. In business intelligence, that means turning raw data into insight leaders can act on; in training and quality, it means setting the standards that make sure products and service actually meet what customers expect. Outside of work: fantasy novels, singing, and cooking.</p>
+
+  <div class="rule"><div class="tick"></div><div class="track"></div><div class="label">Experience</div><div class="track"></div></div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-org">Concentrix</span> <span class="job-title">— Business Intelligence Analyst</span></div>
+      <div class="job-dates tabular">Jan 2025 – Mar 2026</div>
+    </div>
+    <ul>
+      <li>Partnered with functional business owners and the delivery team to assess requirements and processes, bringing recommendations to management and executives.</li>
+      <li>Monitored core KPIs — customer satisfaction, time-to-market, revenue growth — to keep leadership decisions grounded in current performance.</li>
+      <li>Implemented changes with measurable before/after impact, supporting organizational excellence goals.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-org">Cognizant</span> <span class="job-title">— Business Intelligence Analyst</span></div>
+      <div class="job-dates tabular">Nov 2018 – Sep 2023</div>
+    </div>
+    <ul>
+      <li>Built and ran the analytical backbone for the business: operations dashboards, capacity utilization planning, performance scorecards, and financial reviews.</li>
+      <li>Identified developmental gaps and used them to streamline operations for efficiency and profitability.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-org">Concentrix</span> <span class="job-title">— Training &amp; Quality Lead</span></div>
+      <div class="job-dates tabular">Jan 2014 – Oct 2018</div>
+    </div>
+    <ul>
+      <li>Ran the Quality Assurance &amp; Training department, setting and overseeing QA standards.</li>
+      <li>Approved and evaluated training programs that delivered a 25% decline in product defects and a 20% rise in customer satisfaction.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-org">IBM GPS</span> <span class="job-title">— Training &amp; Quality Analyst</span></div>
+      <div class="job-dates tabular">Dec 2010 – Jan 2014</div>
+    </div>
+    <ul>
+      <li>Led process training for Collections, coaching agents on stronger customer interactions.</li>
+      <li>Audited evaluators for compliance with federal and state regulation on retail collections and educational lending; ran test inspections and data analysis to track adherence and drive continuous improvement.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div><span class="job-org">ePerformax</span> <span class="job-title">— Directory Assistance Operator</span></div>
+      <div class="job-dates tabular">Mar 2008 – Jul 2010</div>
+    </div>
+    <ul>
+      <li>Educated customers on card products and repayment options, building banking product knowledge through certification programs.</li>
+    </ul>
+  </div>
+
+  <div class="rule"><div class="tick"></div><div class="track"></div><div class="label">Skills</div><div class="track"></div></div>
+
+  <div class="chips">
+    <span class="chip">Data Analytics</span>
+    <span class="chip">Lean Six Sigma (Green Belt–trained)</span>
+    <span class="chip">Analytical Quality Tools</span>
+    <span class="chip">People Management &amp; Professional Growth</span>
+    <span class="chip">Performance &amp; Process Improvement</span>
+    <span class="chip">Training &amp; Development / Change Management</span>
+    <span class="chip">US Federal &amp; Regulatory Compliance</span>
+  </div>
+
+  <div class="rule"><div class="tick"></div><div class="track"></div><div class="label">Education &amp; Credentials</div><div class="track"></div></div>
+
+  <div class="band">
+    <div>
+      <div class="band-label">Education</div>
+      <div class="band-title">Trinity University of Asia</div>
+      <div class="band-sub">B.S. Medical Technology — Clinical Laboratory Science · 2003–2007</div>
+    </div>
+    <div>
+      <div class="band-label">Certification</div>
+      <div class="band-title">Lean Six Sigma — Yellow Belt</div>
+      <div class="band-sub">Concentrix · Issued March 2014</div>
+    </div>
+  </div>
+
+  <div class="footnote">Jeds Santos Angeles · Caloocan City, Philippines</div>
+
+</div>
